@@ -4,7 +4,7 @@ A literature-anchored, physically consistent digital twin of a Molten Regolith E
 
 **Full model description:** [MODEL.md](MODEL.md)
 
-**Working implementation:** [Tocki28/MRE-controller-testbed](https://github.com/Tocki28/MRE-controller-testbed)
+**Operator interface & dashboard:** [Tocki28/MRE-controller-testbed](https://github.com/Tocki28/MRE-controller-testbed) — consumes this package as an editable dependency.
 
 ## What is this
 
@@ -24,7 +24,18 @@ Every parameter in this twin is derived from published literature: Sadoway/MIT p
 ## Structure
 
 - [MODEL.md](MODEL.md) — full physics description with derivations, literature sources, and uncertainty ranges
-- Implementation lives in the separate [MRE-controller-testbed](https://github.com/Tocki28/MRE-controller-testbed) repository
+- `src/mre_digital_twin/` — physics simulator package (plant, Randles EIS, constants, synthetic EIS source)
+- `tests/` — physics test suite
+- Operator dashboard, controllers, state machine, fault runtime live in the sibling [MRE-controller-testbed](https://github.com/Tocki28/MRE-controller-testbed) repo
+
+## Install (dev)
+
+```bash
+pip install -e ".[dev]"
+python3.11 -m pytest tests/ -v
+```
+
+The testbed consumes this package as an editable dependency; clone both repos as siblings.
 
 ## Status
 
